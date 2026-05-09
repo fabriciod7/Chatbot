@@ -1,0 +1,313 @@
+version: "3.1"
+
+nlu:
+- intent: saludo
+  examples: |
+    - hola
+    - buenas
+    - hola, cómo están?
+    - qué tal
+    - buenas tardes
+    - buenas noches
+    - buen día
+    - buenos días
+    - hey
+    - hola hola
+    - ey, buenas
+    - hola! cómo andan?
+    - qué onda
+    - buenas, cómo están?
+    - hola, necesito ayuda
+    - holaa
+    - hola, buen día
+    - buenas tardes, cómo les va?
+    - hey, buenas!
+    - ey qué tal
+
+- intent: despedida
+  examples: |
+    - chau
+    - hasta luego
+    - nos vemos
+    - bye
+    - chau chau
+    - hasta pronto
+    - hasta mañana
+    - me voy, chau
+    - bueno, chau
+    - nos vemos después
+    - hasta la próxima
+    - bye bye
+    - chau, gracias por todo
+    - me despido, gracias
+    - ta, nos vemos
+    - listo, chau
+    - bueno, hasta luego
+    - chauuu
+    - ok, me voy
+    - hasta pronto, gracias
+
+- intent: agradecimiento
+  examples: |
+    - gracias
+    - muchas gracias
+    - re copado, gracias
+    - genial, gracias
+    - gracias, muy amable
+    - te agradezco
+    - mil gracias
+    - gracias por la info
+    - muy buena onda, gracias
+    - re piola, gracias
+    - gracias che
+    - buenísimo, gracias
+    - gracias por todo
+    - la re posta, gracias
+    - grax
+    - gracias totales
+    - te lo agradezco mucho
+    - muy servicial, gracias
+    - excelente, gracias
+    - gracias! me ayudaste un montón
+
+- intent: afirmar
+  examples: |
+    - sí
+    - si
+    - sii
+    - siii
+    - siiii
+    - sip
+    - sipi
+    - simon
+    - simón
+    - si si
+    - sí si
+    - si sí
+    - sisi
+    - sí sí
+    - si, dale
+    - sí, dale
+    - si dale
+    - sí dale
+    - dale
+    - dale sí
+    - dale si
+    - dale dale
+    - dale, está bien
+    - dale, va
+    - claro
+    - claro que sí
+    - claro que si
+    - claro, sí
+    - claro, si
+    - correcto
+    - exacto
+    - exactamente
+    - tal cual
+    - por supuesto
+    - sí, por favor
+    - si, por favor
+    - sí porfa
+    - si porfa
+    - obvio
+    - obvio que sí
+    - obvio que si
+    - sí, eso
+    - si, eso
+    - eso mismo
+    - eso es
+    - re
+    - re sí
+    - re si
+    - así es
+    - asi es
+    - sí, confirmo
+    - si, confirmo
+    - sí confirmo
+    - si confirmo
+    - confirmo
+    - confirmo la reserva
+    - confirmo el turno
+    - confirmá
+    - confirma
+    - confirmalo
+    - confirmala
+    - lo confirmo
+    - la confirmo
+    - confirmar
+    - reservá
+    - reserva
+    - reservar
+    - reserválo
+    - reservalo
+    - quiero reservar
+    - quiero confirmar
+    - sí quiero
+    - si quiero
+    - sí, quiero
+    - si, quiero
+    - sí, quiero confirmar
+    - si, quiero confirmar
+    - afirmativo
+    - ok
+    - okey
+    - okay
+    - okeyy
+    - okis
+    - perfecto
+    - perfectísimo
+    - perfecto, sí
+    - perfecto, dale
+    - bárbaro
+    - barbaro
+    - genial
+    - buenísimo
+    - buenisimo
+    - excelente
+    - sí, así es
+    - si, así es
+    - sí, adelante
+    - si, adelante
+    - adelante
+    - de una
+    - de una sí
+    - de una si
+    - va
+    - va dale
+    - va sí
+    - va si
+    - listo
+    - listo dale
+    - hecho
+    - hecho está
+    - todo bien
+    - todo ok
+    - me sirve
+    - me re sirve
+    - sirve
+    - tá bien
+    - ta bien
+    - está bien
+    - esta bien
+    - me parece bien
+    - sí, está bien
+    - si, está bien
+    - sí está bien
+    - si esta bien
+    - de acuerdo
+    - estoy de acuerdo
+    - aceptar
+    - acepto
+    - lo acepto
+    - sí acepto
+    - si acepto
+    - quedó
+    - quedo
+    - dale, listo
+    - dale, confirmo
+    - posta
+    - posta sí
+    - posta si
+
+- intent: negar
+  examples: |
+    - no
+    - nah
+    - para nada
+    - no gracias
+    - cancelar
+    - negativo
+    - no, gracias
+    - no quiero
+    - no, nada
+    - paso
+    - nope
+    - ni ahí
+    - no es así
+    - para, no
+    - no, dejá
+    - no, está mal
+    - no me interesa
+    - negativo, gracias
+    - no, para
+    - no quiero eso
+
+- intent: bot_challenge
+  examples: |
+    - sos un robot?
+    - sos humano?
+    - estoy hablando con una persona?
+    - sos una IA?
+    - sos un bot?
+    - estás programado?
+    - hay alguien del otro lado?
+    - me estás atendiendo una máquina?
+    - sos real?
+    - sos una inteligencia artificial?
+    - sos un chatbot?
+    - quién me está respondiendo?
+    - hay un humano ahí?
+    - estás automatizado?
+    - sos un programa?
+    - puedo hablar con una persona?
+    - eso lo escribe una computadora?
+    - me atiende una máquina o una persona?
+    - sos de verdad?
+    - qué sos, un bot?
+
+- intent: chitchat
+  examples: |
+    - quién va a ganar el mundial?
+    - qué opinas de Messi?
+    - qué película me recomendás?
+    - el tiempo que hace hoy
+    - contame un chiste
+    - qué música escuchás?
+    - qué pensás de la selección argentina?
+    - me aburrí, charlemos un poco
+    - qué está pasando en el mundo?
+    - cuál es tu comida favorita?
+    - te gusta el fútbol?
+    - qué hacés en tu tiempo libre?
+    - me recomendás una serie?
+    - cómo te llamás?
+    - cuántos años tenés?
+    - sos hincha de algún equipo?
+    - qué pensás de Maradona?
+    - contame algo interesante
+    - hoy llueve?
+    - qué temperatura hay afuera?
+    - me recomendás un libro?
+    - qué opinas de la tecnología?
+    - cuál es tu película favorita?
+    - te gusta la pizza?
+    - qué hacés los fines de semana?
+    - conocés buenos restaurantes por acá?
+    - me recomendás algo para hacer hoy?
+    - cómo estuvo el partido de ayer?
+    - viste el último partido de River?
+    - qué pensás de Boca?
+
+- intent: out_of_scope
+  examples: |
+    - haceme la tarea
+    - cuál es la capital de Francia?
+    - traducí esto al inglés
+    - calculá 2+2
+    - cuánto es 15 por 8?
+    - escribime un poema
+    - ayudame con mi trabajo de matemáticas
+    - cómo se dice "hola" en japonés?
+    - cuál es la raíz cuadrada de 144?
+    - buscame vuelos a España
+    - cuándo fue la Revolución Francesa?
+    - quién fue Napoleón?
+    - ayudame a redactar un email
+    - cómo se programa en Python?
+    - qué es el cambio climático?
+    - haceme un resumen del libro
+    - cuánto sale un pasaje a Mendoza?
+    - ayudame a hacer el curriculum
+    - cómo funciona la bolsa de valores?
+    - qué es la fotosíntesis?

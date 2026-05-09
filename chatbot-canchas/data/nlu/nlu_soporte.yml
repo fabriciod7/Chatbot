@@ -1,0 +1,117 @@
+version: "3.1"
+
+nlu:
+- intent: preguntar_horarios
+  examples: |
+    - qué horarios tienen?
+    - a qué hora abren?
+    - hasta qué hora atienden?
+    - tienen horarios nocturnos?
+    - cuál es el horario de atención?
+    - a qué hora cierran?
+    - están abiertos los domingos?
+    - qué días funcionan?
+    - hasta qué hora se puede reservar?
+    - abren temprano?
+    - a qué hora puedo ir?
+    - funcionan los feriados?
+    - cuándo cierran?
+    - qué horario tienen los fines de semana?
+    - los sábados a qué hora abren?
+    - tienen canchas disponibles de noche?
+    - a qué hora arranca el primer turno?
+    - hasta cuándo puedo jugar?
+
+- intent: preguntar_precios
+  examples: |
+    - cuánto sale?
+    - precio de la cancha
+    - cuánto cobran por hora?
+    - es caro?
+    - cuánto cuesta alquilar la cancha?
+    - qué precio tiene el turno?
+    - cuánto sale la hora de fútbol?
+    - me podés decir los precios?
+    - qué valor tienen las canchas?
+    - cuánto es la seña?
+    - tienen algún descuento?
+    - cuánto sale la cancha de fútbol 5?
+    - cuánto cuesta la cancha de 7?
+    - hay precio diferencial para socios?
+    - cuánto cobran por el turno?
+    - es más barato reservar entre semana?
+    - cuánto sale el turno nocturno?
+    - tienen precio especial para grupos?
+
+- intent: preguntar_ubicacion
+  examples: |
+    - dónde quedan?
+    - cuál es la dirección?
+    - cómo llego?
+    - en qué barrio están?
+    - me pasás la ubicación?
+    - dónde están ubicados?
+    - en qué calle quedan?
+    - cómo se llega?
+    - están cerca del centro?
+    - me podés dar la dirección?
+    - están lejos?
+    - qué colectivos pasan?
+    - hay subte cerca?
+    - cómo se va en transporte público?
+    - tenés la dirección exacta?
+    - en qué parte de la ciudad están?
+    - hay algún punto de referencia cercano?
+    - me mandás el Google Maps?
+
+- intent: preguntar_servicios
+  examples: |
+    - tienen vestuarios?
+    - hay estacionamiento?
+    - tienen pelota?
+    - venden agua?
+    - tienen iluminación nocturna?
+    - hay baños?
+    - tienen pecheras?
+    - alquilan botines?
+    - hay cancha techada?
+    - tienen buffet?
+    - se puede llevar comida?
+    - tienen wifi?
+    - hay sector para mirar los partidos?
+    - tienen cancha de baby fútbol?
+    - prestan equipamiento?
+    - tienen cancha sintética?
+    - hay árbitro disponible?
+    - tienen arcos con redes?
+    - hay duchas en el vestuario?
+    - tienen servicio de guardería?
+    - qué instalaciones tienen?
+    - qué instalaciones hay?
+    - qué instalaciones tiene el predio?
+    - qué hay en el complejo?
+    - qué tiene el complejo?
+    - qué servicios ofrecen?
+    - qué servicios tienen?
+    - de qué dispone el predio?
+    - qué dispone el complejo?
+    - con qué cuentan?
+    - qué comodidades tienen?
+    - qué infraestructura tienen?
+    - cómo es el complejo?
+    - cómo son las instalaciones?
+    - qué tiene el predio?
+    - cuáles son las instalaciones?
+    - me contás del complejo?
+    - qué hay disponible en el predio?
+    - qué tienen para ofrecer?
+    - qué incluye el predio?
+    - qué tiene el lugar?
+    - me describís el lugar?
+    - qué hay ahí?
+    - qué se puede usar?
+    - hay duchas?
+    - tienen vestuarios con ducha?
+    - hay luz en las canchas?
+    - tienen cancha de pasto sintético?
+    - que instalaciones hay en el complejo?

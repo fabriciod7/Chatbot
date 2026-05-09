@@ -1,0 +1,319 @@
+version: "3.1"
+
+intents:
+  - saludo
+  - despedida
+  - agradecimiento
+  - afirmar
+  - negar
+  - bot_challenge
+  - reservar_cancha
+  - cancelar_reserva
+  - consultar_reserva
+  - preguntar_horarios
+  - preguntar_precios
+  - preguntar_ubicacion
+  - preguntar_servicios
+  - chitchat
+  - out_of_scope
+  - EXTERNAL_reminder
+  - timeout_close
+  - consultar_disponibilidad
+
+entities:
+  - tipo_cancha
+  - fecha
+  - hora
+  - nombre_reserva
+  - telefono
+
+slots:
+  tipo_cancha:
+    type: text
+    influence_conversation: true
+    mappings:
+      - type: from_entity
+        entity: tipo_cancha
+      - type: from_text
+        conditions:
+          - active_loop: reserva_form
+            requested_slot: tipo_cancha
+          - active_loop: disponibilidad_form
+            requested_slot: tipo_cancha
+
+  fecha:
+    type: text
+    influence_conversation: true
+    mappings:
+      - type: from_entity
+        entity: fecha
+      - type: from_text
+        conditions:
+          - active_loop: reserva_form
+            requested_slot: fecha
+          - active_loop: disponibilidad_form
+            requested_slot: fecha
+          - active_loop: cancelar_reserva_form
+            requested_slot: fecha
+
+  hora:
+    type: text
+    influence_conversation: true
+    mappings:
+      - type: from_entity
+        entity: hora
+        conditions:
+          - active_loop: null
+          - active_loop: reserva_form
+            requested_slot: hora
+          - active_loop: cancelar_reserva_form
+            requested_slot: hora
+      - type: from_text
+        conditions:
+          - active_loop: reserva_form
+            requested_slot: hora
+          - active_loop: cancelar_reserva_form
+            requested_slot: hora
+
+  nombre_reserva:
+    type: text
+    influence_conversation: true
+    mappings:
+      - type: from_entity
+        entity: nombre_reserva
+      - type: from_text
+        conditions:
+          - active_loop: reserva_form
+            requested_slot: nombre_reserva
+          - active_loop: cancelar_reserva_form
+            requested_slot: nombre_reserva
+
+  telefono:
+    type: text
+    influence_conversation: true
+    mappings:
+      - type: from_entity
+        entity: telefono
+      - type: from_text
+        conditions:
+          - active_loop: reserva_form
+            requested_slot: telefono
+          - active_loop: cancelar_reserva_form
+            requested_slot: telefono
+
+  cancha_asignada:
+    type: text
+    influence_conversation: false
+    mappings:
+      - type: custom
+
+  chat_blocked:
+    type: bool
+    initial_value: false
+    influence_conversation: true
+    mappings:
+      - type: custom
+
+  reminder_set:
+    type: bool
+    initial_value: false
+    influence_conversation: false
+    mappings:
+      - type: custom
+
+forms:
+  reserva_form:
+    required_slots:
+      - tipo_cancha
+      - fecha
+      - hora
+      - nombre_reserva
+      - telefono
+
+  disponibilidad_form:
+    required_slots:
+      - tipo_cancha
+      - fecha
+
+  cancelar_reserva_form:
+    required_slots:
+      - nombre_reserva
+      - fecha
+      - hora
+      - telefono
+
+responses:
+  utter_ask_tipo_cancha:
+    - text: "¡Perfecto, empecemos con la reserva! ¿Qué tipo de cancha necesitás? Tenemos de fútbol 5 y fútbol 7."
+
+  utter_ask_fecha:
+    - text: "¿Para qué fecha? (Por ejemplo: lunes 21, 21/04, mañana, etc.)"
+
+  utter_ask_hora:
+    - text: "¿A qué hora? Los turnos son cada hora, de 18:00 a 23:00 hs."
+
+  utter_ask_nombre_reserva:
+    - text: "¿A nombre de quién hacemos la reserva?"
+
+  utter_ask_telefono:
+    - text: "¿Cuál es tu número de teléfono para confirmar la reserva?"
+
+  utter_ask_cancelar_reserva_form_nombre_reserva:
+    - text: "Entendido. Para poder cancelar tu turno, necesito buscarlo primero. ¿A nombre de quién registraste la reserva?"
+
+  utter_ask_cancelar_reserva_form_fecha:
+    - text: "¿Y para qué fecha estaba programado el turno que querés cancelar? (Por ejemplo: mañana, 27/04, lunes, etc.)"
+
+  utter_ask_cancelar_reserva_form_hora:
+    - text: "¿A qué hora era el turno a cancelar? (Por ejemplo: 19:00)"
+
+  utter_ask_cancelar_reserva_form_telefono:
+    - text: "¿Cuál es el número de teléfono con el que se hizo la reserva?"
+
+  utter_disponibilidad_encontrada:
+    - text: "Encontré disponibilidad. A continuación los horarios libres:"
+
+  utter_sin_disponibilidad:
+    - text: "No hay canchas disponibles para esa fecha. ¿Querés consultar otro día?"
+
+  utter_bienvenida:
+    - text: "¡Bienvenido al chatbot de Canchas de Pipo! Soy tu asistente virtual y puedo ayudarte a reservar, consultar o cancelar una cancha. ¿En qué te puedo ayudar?"
+
+  utter_saludo:
+    - text: "¡Hola! ¿En qué te puedo ayudar? Puedo reservar canchas, informarte sobre horarios, precios y más."
+    - text: "¡Buenas! ¿Qué necesitás? Puedo ayudarte con reservas, consultas y todo lo del complejo."
+
+  utter_despedida:
+    - text: "¡Hasta luego! Fue un placer ayudarte. ¡Nos vemos en la cancha!"
+    - text: "¡Chau! Cualquier cosa que necesites, acá estoy. ¡Que la pases bien!"
+
+  utter_agradecimiento:
+    - text: "¡De nada! Para eso estoy. ¿Hay algo más en lo que te pueda ayudar?"
+    - text: "¡Con gusto! Si necesitás algo más, avisame."
+
+  utter_bot_challenge:
+    - text: "Soy un bot del complejo de canchas, ¡pero hago lo posible por ser útil! ¿En qué te puedo ayudar?"
+
+  utter_chitchat_reconducir:
+    - text: "El mensaje ingresado está fuera de mi contexto. ¿Querés reservar un turno o tenés alguna duda?"
+    - text: "¡Ese tema de conversación está fuera de contexto, mi especialidad son las canchas! ¿Te ayudo con una reserva?"
+    - text: "Mensaje fuera de contexto. ¿Necesitas ayuda con reservas, consultas o algo relacionado con las canchas?" 
+    - text: "Mis funciones son limitadas."
+    - text: "No estoy programado para eso."
+
+  utter_out_of_scope:
+    - text: "Mmm, eso está fuera de lo que puedo ayudarte. Mis superpoderes son las reservas, consultas y preguntas sobre el complejo. ¿Te ayudo con eso?"
+
+  utter_default:
+    - text: "No entendí bien lo que me querés decir. ¿Podés contarme con otras palabras? Puedo ayudarte con reservas, cancelaciones, horarios, precios y más."
+
+  utter_pedir_tipo_cancha:
+    - text: "Para saber la disponibilidad, decime. ¿Qué tipo de cancha buscás? (fútbol 5 o fútbol 7)."
+
+  utter_pedir_fecha:
+    - text: "¿Para qué fecha necesitas consultar o reservar? (Por ejemplo: lunes 21, 21/04, etc.)"
+
+  utter_pedir_hora:
+    - text: "¿A qué hora? Los turnos son cada hora, de 18:00 a 23:00 hs."
+
+  utter_pedir_nombre:
+    - text: "¿A nombre de quién hacemos la reserva?"
+
+  utter_pedir_telefono:
+    - text: "¿Cuál es tu número de teléfono para confirmar la reserva?"
+
+  utter_reserva_exitosa:
+    - text: "¡Todo listo! Tu reserva quedó confirmada. ¡Hasta pronto!"
+
+  utter_reserva_fallida:
+    - text: "Ups, hubo un problema al guardar la reserva. ¿Podés intentarlo de nuevo en unos minutos? Si el problema persiste, comunicate con nosotros directamente."
+
+  utter_cancelacion_exitosa:
+    - text: "Listo, tu reserva fue cancelada sin problemas. ¡Esperamos verte pronto de nuevo!"
+
+  utter_cancelacion_fallida:
+    - text: "Hubo un error al intentar cancelar la reserva. Por favor, intentalo nuevamente o contactanos directamente."
+
+  utter_cancelacion_no_encontrada:
+    - text: "No encontré ninguna reserva con esos datos. Revisá el nombre o el teléfono y volvé a intentarlo."
+
+  utter_reservas_encontradas:
+    - text: "Encontré tus reservas. Te las muestro a continuación:"
+
+  utter_sin_reservas:
+    - text: "No encontré ninguna reserva registrada con esos datos. ¿Querés hacer una nueva?"
+
+  utter_horarios:
+    - text: |
+        El predio está abierto de lunes a domingo, de 18:00 a 00:00 hs.
+        Las reservas son por turnos de 1 hora, de 18:00 a 23:00 hs (el último turno empieza a las 23:00).
+        ¡No te quedes sin tu turno!
+
+  utter_precios:
+    - text: |
+        Los precios son:
+        - Cancha de fútbol 5: $30.000 por hora (lunes a viernes) / $35.000 (fines de semana y feriados)
+        - Cancha de fútbol 7: $55.000 por hora (lunes a viernes) / $60.000 (fines de semana y feriados)
+        Los precios pueden variar. Consultá disponibilidad al reservar.
+
+  utter_ubicacion:
+    - text: |
+        📍 Estamos en Juan Báez 725, Paraná, Entre Ríos.
+        Horario del predio: lunes a domingo de 18:00 a 00:00 hs.
+        ¡Te esperamos!
+
+  utter_servicios:
+    - text: |
+        En Canchas de Pipo contamos con:
+
+        🏟️ Canchas:
+        ✓ 3 canchas de fútbol 5 con piso sintético e iluminación LED
+        ✓ 2 canchas de fútbol 7 con piso sintético e iluminación LED
+
+        🚿 Instalaciones:
+        ✓ 2 vestuarios con agua caliente (sector mujeres y varones)
+        ✓ Baños disponibles en las instalaciones
+
+        🎯 Servicios:
+        ✓ WiFi gratuito
+        ✓ Alquiler de pecheras y pelotas
+
+        ¿Querés reservar una cancha?
+
+  utter_timeout_advertencia:
+    - text: "¿Seguís ahí? Si no me respondés en un momento, voy a cerrar la conversación."
+
+  utter_timeout_cierre:
+    - text: "Cierro la conversación por inactividad. ¡Cuando quieras, escribime de nuevo!"
+
+  utter_chat_finalizado:
+    - text: "La conversación fue finalizada. Si necesitás hacer una nueva consulta o reserva, comunicate con nosotros más tarde."
+
+  utter_bloqueo_insulto:
+    - text: "Detecté un mensaje ofensivo. Por respeto al servicio, doy por finalizada esta conversación."
+
+  utter_transfer_humano:
+    - text: "Entiendo que necesitás hablar con alguien del equipo. Te voy a pasar con una persona. ¡Un segundo!"
+
+actions:
+  - action_session_start
+  - action_confirmar_reserva
+  - action_guardar_reserva
+  - action_consultar_reserva
+  - action_cancelar_reserva
+  - action_handle_chitchat
+  - action_handle_out_of_scope
+  - action_bloquear_chat_insulto
+  - action_chat_finalizado
+  - action_set_reminder
+  - action_timeout_warning
+  - action_session_close
+  - action_ask_hora
+  - validate_reserva_form
+  - action_consultar_disponibilidad
+  - validate_disponibilidad_form
+  - validate_cancelar_reserva_form
+
+session_config:
+  session_expiration_time: 60
+  carry_over_slots_to_new_session: false

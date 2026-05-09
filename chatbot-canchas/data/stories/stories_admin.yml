@@ -1,0 +1,27 @@
+version: "3.1"
+
+stories:
+
+- story: Consulta de disponibilidad con resultados
+  steps:
+  - intent: consultar_disponibilidad
+  - action: disponibilidad_form
+  - active_loop: disponibilidad_form
+  - active_loop: null
+  - action: action_consultar_disponibilidad
+
+- story: Consulta de disponibilidad seguida de reserva
+  steps:
+  - intent: consultar_disponibilidad
+  - action: disponibilidad_form
+  - active_loop: disponibilidad_form
+  - active_loop: null
+  - action: action_consultar_disponibilidad
+  - intent: reservar_cancha
+  - action: reserva_form
+  - active_loop: reserva_form
+  - active_loop: null
+  - action: action_confirmar_reserva
+  - intent: afirmar
+  - action: action_guardar_reserva
+

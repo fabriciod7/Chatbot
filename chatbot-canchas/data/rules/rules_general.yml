@@ -1,0 +1,96 @@
+version: "3.1"
+
+rules:
+
+- rule: Responder saludo
+  steps:
+  - intent: saludo
+  - action: utter_saludo
+  - action: action_set_reminder
+
+- rule: Responder despedida
+  steps:
+  - intent: despedida
+  - action: utter_despedida
+  - action: action_set_reminder
+
+- rule: Responder agradecimiento
+  steps:
+  - intent: agradecimiento
+  - action: utter_agradecimiento
+  - action: action_set_reminder
+
+- rule: Responder bot challenge
+  steps:
+  - intent: bot_challenge
+  - action: utter_bot_challenge
+  - action: action_set_reminder
+
+- rule: Responder horarios
+  steps:
+  - intent: preguntar_horarios
+  - action: utter_horarios
+  - action: action_set_reminder
+
+- rule: Responder precios
+  steps:
+  - intent: preguntar_precios
+  - action: utter_precios
+  - action: action_set_reminder
+
+- rule: Responder ubicacion
+  steps:
+  - intent: preguntar_ubicacion
+  - action: utter_ubicacion
+  - action: action_set_reminder
+
+- rule: Responder servicios
+  steps:
+  - intent: preguntar_servicios
+  - action: utter_servicios
+  - action: action_set_reminder
+
+- rule: Consultar reserva
+  steps:
+  - intent: consultar_reserva
+  - action: action_consultar_reserva
+
+- rule: Manejar chitchat
+  steps:
+  - intent: chitchat
+  - action: action_handle_chitchat
+  - active_loop: null
+
+- rule: Manejar out of scope
+  steps:
+  - intent: out_of_scope
+  - action: action_handle_out_of_scope
+  - active_loop: null
+
+- rule: Fallback NLU
+  steps:
+  - intent: nlu_fallback
+  - action: action_handle_out_of_scope
+  - active_loop: null
+
+- rule: Afirmar fuera de contexto
+  steps:
+  - intent: afirmar
+  - action: action_handle_out_of_scope
+  - active_loop: null
+
+- rule: Negar fuera de contexto
+  steps:
+  - intent: negar
+  - action: action_handle_out_of_scope
+  - active_loop: null
+
+- rule: EXTERNAL reminder primer disparo timeout warning
+  steps:
+  - intent: EXTERNAL_reminder
+  - action: action_timeout_warning
+
+- rule: EXTERNAL reminder segundo disparo cerrar sesion
+  steps:
+  - intent: timeout_close
+  - action: action_session_close

@@ -1,0 +1,67 @@
+version: "3.1"
+
+rules:
+
+- rule: Activar form de reserva
+  steps:
+  - intent: reservar_cancha
+  - action: reserva_form
+  - active_loop: reserva_form
+
+- rule: Enviar reserva form cuando completo
+  condition:
+  - active_loop: reserva_form
+  steps:
+  - action: reserva_form
+  - active_loop: null
+  - action: action_confirmar_reserva
+
+- rule: Confirmar reserva con afirmar
+  condition:
+  - active_loop: null
+  - slot_was_set:
+    - requested_slot: null
+  steps:
+  - action: action_confirmar_reserva
+  - intent: afirmar
+  - action: action_guardar_reserva
+
+- rule: Cancelar reserva con negar
+  condition:
+  - active_loop: null
+  - slot_was_set:
+    - requested_slot: null
+  steps:
+  - action: action_confirmar_reserva
+  - intent: negar
+  - action: action_session_close
+
+- rule: Activar form de cancelacion
+  steps:
+  - intent: cancelar_reserva
+  - action: cancelar_reserva_form
+  - active_loop: cancelar_reserva_form
+
+- rule: Ejecutar cancelacion cuando form completo
+  condition:
+  - active_loop: cancelar_reserva_form
+  steps:
+  - action: cancelar_reserva_form
+  - active_loop: null
+  - action: action_cancelar_reserva
+
+- rule: Interrupcion del form con chitchat mantener loop activo
+  condition:
+  - active_loop: reserva_form
+  steps:
+  - intent: chitchat
+  - action: action_handle_chitchat
+  - active_loop: reserva_form
+
+- rule: Out of scope durante reserva form
+  condition:
+  - active_loop: reserva_form
+  steps:
+  - intent: out_of_scope
+  - action: action_handle_out_of_scope
+  - active_loop: reserva_form

@@ -1,0 +1,43 @@
+# Rasa 3.6.x - Configuración NLU y Policies
+
+recipe: default.v1
+
+language: es
+
+pipeline:
+- name: WhitespaceTokenizer
+
+- name: RegexFeaturizer
+
+- name: LexicalSyntacticFeaturizer
+
+- name: CountVectorsFeaturizer
+
+- name: CountVectorsFeaturizer
+  analyzer: char_wb
+  min_ngram: 1
+  max_ngram: 4
+
+- name: DIETClassifier
+  epochs: 100
+  constrain_similarities: true
+
+- name: EntitySynonymMapper
+
+- name: FallbackClassifier
+  threshold: 0.65
+  ambiguity_threshold: 0.15
+
+policies:
+- name: RulePolicy
+  core_fallback_threshold: 0.4
+  enable_fallback_prediction: true
+
+- name: TEDPolicy
+  max_history: 5
+  epochs: 100
+  constrain_similarities: true
+
+- name: MemoizationPolicy
+  max_history: 5
+assistant_id: 20260417-190731-amicable-velocity

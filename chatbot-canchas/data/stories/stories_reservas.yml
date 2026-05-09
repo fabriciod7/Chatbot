@@ -1,0 +1,31 @@
+version: "3.1"
+
+stories:
+
+- story: Reserva exitosa
+  steps:
+  - intent: reservar_cancha
+  - action: reserva_form
+  - active_loop: reserva_form
+  - active_loop: null
+  - action: action_confirmar_reserva
+  - intent: afirmar
+  - action: action_guardar_reserva
+
+- story: Reserva cancelada por usuario
+  steps:
+  - intent: reservar_cancha
+  - action: reserva_form
+  - active_loop: reserva_form
+  - active_loop: null
+  - action: action_confirmar_reserva
+  - intent: negar
+  - action: action_session_close
+
+- story: Cancelacion con form
+  steps:
+  - intent: cancelar_reserva
+  - action: cancelar_reserva_form
+  - active_loop: cancelar_reserva_form
+  - active_loop: null
+  - action: action_cancelar_reserva

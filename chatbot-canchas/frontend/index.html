@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chatbot Canchas de Pipo</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #e8f5e9;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    #chat-container {
+      width: 420px;
+      height: 620px;
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 6px 32px rgba(0, 0, 0, 0.15);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    /* ── Header ── */
+    #header {
+      background: #2e7d32;
+      color: #fff;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    #header h1 { font-size: 0.95rem; font-weight: 600; flex: 1; }
+    #conn-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #ff5252;
+      flex-shrink: 0;
+      transition: background 0.3s;
+    }
+    #conn-dot.on { background: #69f0ae; }
+
+    /* ── Messages ── */
+    #messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      scroll-behavior: smooth;
+    }
+
+    .bubble {
+      max-width: 78%;
+      padding: 9px 13px;
+      border-radius: 16px;
+      font-size: 0.88rem;
+      line-height: 1.45;
+      word-break: break-word;
+      white-space: pre-wrap;
+    }
+    .bubble.bot {
+      background: #f1f3f1;
+      color: #1a1a1a;
+      align-self: flex-start;
+      border-bottom-left-radius: 4px;
+    }
+    .bubble.user {
+      background: #2e7d32;
+      color: #fff;
+      align-self: flex-end;
+      border-bottom-right-radius: 4px;
+    }
+    .bubble.error {
+      background: #ffebee;
+      color: #c62828;
+      align-self: flex-start;
+      border-bottom-left-radius: 4px;
+      font-style: italic;
+      font-size: 0.82rem;
+    }
+
+    /* ── Typing indicator ── */
+    #typing {
+      display: none;
+      align-self: flex-start;
+      background: #f1f3f1;
+      border-radius: 16px;
+      border-bottom-left-radius: 4px;
+      padding: 10px 14px;
+      gap: 4px;
+    }
+    #typing.visible { display: flex; }
+    #typing span {
+      display: block;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #888;
+      animation: bounce 1s infinite;
+    }
+    #typing span:nth-child(2) { animation-delay: 0.18s; }
+    #typing span:nth-child(3) { animation-delay: 0.36s; }
+    @keyframes bounce {
+      0%, 60%, 100% { transform: translateY(0); }
+      30% { transform: translateY(-5px); }
+    }
+
+    /* ── Input area ── */
+    #input-area {
+      padding: 10px 14px;
+      border-top: 1px solid #e0e0e0;
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    #msg-input {
+      flex: 1;
+      border: 1px solid #ccc;
+      border-radius: 22px;
+      padding: 9px 15px;
+      font-size: 0.88rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    #msg-input:focus { border-color: #2e7d32; }
+    #msg-input:disabled { background: #f9f9f9; color: #aaa; }
+
+    #send-btn {
+      background: #2e7d32;
+      color: #fff;
+      border: none;
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      cursor: pointer;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: background 0.2s;
+    }
+    #send-btn:hover:not(:disabled) { background: #1b5e20; }
+    #send-btn:disabled { background: #bdbdbd; cursor: not-allowed; }
+  </style>
+</head>
+<body>
+
+<div id="chat-container">
+  <div id="header">
+    <h1>&#9917; Chatbot Canchas de Pipo</h1>
+    <div id="conn-dot" title="Conectando..."></div>
+  </div>
+
+  <div id="messages">
+    <div id="typing"><span></span><span></span><span></span></div>
+  </div>
+
+  <div id="input-area">
+    <input id="msg-input" type="text" placeholder="Escribí tu mensaje..." disabled />
+    <button id="send-btn" disabled title="Enviar">&#10148;</button>
+  </div>
+</div>
+
+<script>
+  const RASA_URL  = 'http://localhost:5005';
+  const SENDER_ID = crypto.randomUUID();
+
+  const TIMEOUT_WARNING_MS = 120_000; // 2 min sin actividad → aviso
+  const TIMEOUT_CLOSE_MS   =  60_000; // 1 min más sin respuesta → cierre
+
+  const messagesEl = document.getElementById('messages');
+  const typingEl   = document.getElementById('typing');
+  const inputEl    = document.getElementById('msg-input');
+  const sendBtn    = document.getElementById('send-btn');
+  const connDot    = document.getElementById('conn-dot');
+
+  let warningTimer = null;
+  let closeTimer   = null;
+
+  // ── Helpers ──────────────────────────────────────────────────
+  function addBubble(text, type) {
+    const div = document.createElement('div');
+    div.className = 'bubble ' + type;
+    div.textContent = text;
+    messagesEl.insertBefore(div, typingEl);
+    messagesEl.scrollTop = messagesEl.scrollHeight;
+  }
+
+  function showTyping(visible) {
+    typingEl.classList.toggle('visible', visible);
+    messagesEl.scrollTop = messagesEl.scrollHeight;
+  }
+
+  function setReady(ok) {
+    connDot.classList.toggle('on', ok);
+    connDot.title    = ok ? 'Conectado' : 'Sin conexión';
+    inputEl.disabled = !ok;
+    sendBtn.disabled = !ok;
+    if (ok) inputEl.focus();
+  }
+
+  // ── REST ──────────────────────────────────────────────────────
+  async function postToRasa(message) {
+    const res = await fetch(`${RASA_URL}/webhooks/rest/webhook`, {
+      method:  'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body:    JSON.stringify({ sender: SENDER_ID, message }),
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    return await res.json();
+  }
+
+  // ── Timer de inactividad (frontend) ──────────────────────────
+  function resetInactivityTimer() {
+    clearTimeout(warningTimer);
+    clearTimeout(closeTimer);
+    warningTimer = setTimeout(fireTimeoutWarning, TIMEOUT_WARNING_MS);
+  }
+
+  async function fireTimeoutWarning() {
+    try {
+      const responses = await postToRasa('/EXTERNAL_reminder');
+      responses.forEach(r => { if (r.text) addBubble(r.text, 'bot'); });
+    } catch { /* sin conexión, no hacer nada */ }
+    closeTimer = setTimeout(fireTimeoutClose, TIMEOUT_CLOSE_MS);
+  }
+
+  async function fireTimeoutClose() {
+    try {
+      const responses = await postToRasa('/timeout_close');
+      responses.forEach(r => { if (r.text) addBubble(r.text, 'bot'); });
+    } catch { /* sin conexión, no hacer nada */ }
+    // Deshabilitar el chat tras el cierre
+    setReady(false);
+    connDot.title = 'Sesión cerrada';
+  }
+
+  // ── Iniciar sesión ────────────────────────────────────────────
+  async function initSession() {
+    showTyping(true);
+    try {
+      const responses = await postToRasa('/session_start');
+      showTyping(false);
+      const unique = responses.filter((r, i) =>
+        i === 0 || r.text !== responses[i - 1].text
+      );
+      unique.forEach(r => { if (r.text) addBubble(r.text, 'bot'); });
+      setReady(true);
+      resetInactivityTimer();
+    } catch {
+      showTyping(false);
+      addBubble(
+        'No se pudo conectar con el servidor. Verificá que Rasa esté corriendo en localhost:5005.',
+        'error'
+      );
+    }
+  }
+
+  // ── Enviar mensaje ────────────────────────────────────────────
+  async function sendMessage() {
+    const text = inputEl.value.trim();
+    if (!text || inputEl.disabled) return;
+
+    addBubble(text, 'user');
+    inputEl.value = '';
+    showTyping(true);
+    resetInactivityTimer(); // el usuario está activo → reiniciar timer
+
+    try {
+      const responses = await postToRasa(text);
+      showTyping(false);
+      if (responses.length === 0) {
+        addBubble('No entendí bien. ¿Podés reformularlo?', 'bot');
+      } else {
+        responses.forEach(r => { if (r.text) addBubble(r.text, 'bot'); });
+      }
+    } catch {
+      showTyping(false);
+      setReady(false);
+      addBubble('Error de conexión. Verificá que el servidor esté activo.', 'error');
+    }
+  }
+
+  sendBtn.addEventListener('click', sendMessage);
+  inputEl.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && !e.shiftKey) {
+      e.preventDefault();
+      sendMessage();
+    }
+  });
+
+  // Arrancar
+  initSession();
+</script>
+
+</body>
+</html>

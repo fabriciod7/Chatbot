@@ -1,0 +1,156 @@
+version: "3.1"
+
+rules:
+
+- rule: Bloqueado - saludo
+  condition:
+  - slot_was_set:
+    - chat_blocked: true
+  steps:
+  - intent: saludo
+  - action: action_chat_finalizado
+  - active_loop: null
+
+- rule: Bloqueado - despedida
+  condition:
+  - slot_was_set:
+    - chat_blocked: true
+  steps:
+  - intent: despedida
+  - action: action_chat_finalizado
+  - active_loop: null
+
+- rule: Bloqueado - agradecimiento
+  condition:
+  - slot_was_set:
+    - chat_blocked: true
+  steps:
+  - intent: agradecimiento
+  - action: action_chat_finalizado
+  - active_loop: null
+
+- rule: Bloqueado - afirmar
+  condition:
+  - slot_was_set:
+    - chat_blocked: true
+  steps:
+  - intent: afirmar
+  - action: action_chat_finalizado
+  - active_loop: null
+
+- rule: Bloqueado - negar
+  condition:
+  - slot_was_set:
+    - chat_blocked: true
+  steps:
+  - intent: negar
+  - action: action_chat_finalizado
+  - active_loop: null
+
+- rule: Bloqueado - bot challenge
+  condition:
+  - slot_was_set:
+    - chat_blocked: true
+  steps:
+  - intent: bot_challenge
+  - action: action_chat_finalizado
+  - active_loop: null
+
+- rule: Bloqueado - reservar cancha
+  condition:
+  - slot_was_set:
+    - chat_blocked: true
+  steps:
+  - intent: reservar_cancha
+  - action: action_chat_finalizado
+  - active_loop: null
+
+- rule: Bloqueado - cancelar reserva
+  condition:
+  - slot_was_set:
+    - chat_blocked: true
+  steps:
+  - intent: cancelar_reserva
+  - action: action_chat_finalizado
+  - active_loop: null
+
+- rule: Bloqueado - consultar reserva
+  condition:
+  - slot_was_set:
+    - chat_blocked: true
+  steps:
+  - intent: consultar_reserva
+  - action: action_chat_finalizado
+  - active_loop: null
+
+- rule: Bloqueado - consultar disponibilidad
+  condition:
+  - slot_was_set:
+    - chat_blocked: true
+  steps:
+  - intent: consultar_disponibilidad
+  - action: action_chat_finalizado
+  - active_loop: null
+
+- rule: Bloqueado - preguntar horarios
+  condition:
+  - slot_was_set:
+    - chat_blocked: true
+  steps:
+  - intent: preguntar_horarios
+  - action: action_chat_finalizado
+  - active_loop: null
+
+- rule: Bloqueado - preguntar precios
+  condition:
+  - slot_was_set:
+    - chat_blocked: true
+  steps:
+  - intent: preguntar_precios
+  - action: action_chat_finalizado
+  - active_loop: null
+
+- rule: Bloqueado - preguntar ubicacion
+  condition:
+  - slot_was_set:
+    - chat_blocked: true
+  steps:
+  - intent: preguntar_ubicacion
+  - action: action_chat_finalizado
+  - active_loop: null
+
+- rule: Bloqueado - preguntar servicios
+  condition:
+  - slot_was_set:
+    - chat_blocked: true
+  steps:
+  - intent: preguntar_servicios
+  - action: action_chat_finalizado
+  - active_loop: null
+
+- rule: Bloqueado - chitchat
+  condition:
+  - slot_was_set:
+    - chat_blocked: true
+  steps:
+  - intent: chitchat
+  - action: action_chat_finalizado
+  - active_loop: null
+
+- rule: Bloqueado - out of scope
+  condition:
+  - slot_was_set:
+    - chat_blocked: true
+  steps:
+  - intent: out_of_scope
+  - action: action_chat_finalizado
+  - active_loop: null
+
+- rule: Bloqueado - nlu fallback
+  condition:
+  - slot_was_set:
+    - chat_blocked: true
+  steps:
+  - intent: nlu_fallback
+  - action: action_chat_finalizado
+  - active_loop: null

@@ -1,0 +1,18 @@
+version: "3.1"
+
+rules:
+
+- rule: Activar form de disponibilidad
+  steps:
+  - intent: consultar_disponibilidad
+  - action: disponibilidad_form
+  - active_loop: disponibilidad_form
+
+- rule: Mostrar disponibilidad cuando el form está completo
+  condition:
+  - active_loop: disponibilidad_form
+  steps:
+  - action: disponibilidad_form
+  - active_loop: null
+  - action: action_consultar_disponibilidad
+

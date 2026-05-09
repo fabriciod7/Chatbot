@@ -1,0 +1,122 @@
+version: "3.1"
+
+nlu:
+- intent: reservar_cancha
+  examples: |
+    - quiero reservar una cancha
+    - puedo sacar un turno?
+    - necesito una cancha
+    - reservar una cancha de [fútbol 5](tipo_cancha)
+    - anotar para el sábado
+    - quiero reservar para [mañana](fecha)
+    - me podés reservar una cancha?
+    - quiero un turno para [el domingo](fecha)
+    - reservar cancha de [fútbol 7](tipo_cancha)
+    - necesito una cancha [a las 20](hora)
+    - quiero jugar [este viernes](fecha)
+    - me gustaría reservar para [el jueves](fecha) [a las 21](hora)
+    - queremos reservar una cancha para 10 personas
+    - kiero reservar una cancha de [fútbol 5](tipo_cancha) para [el sábado](fecha)
+    - podés anotarme para [las 19 horas](hora)?
+    - necesito turno para [mañana](fecha) [a las 18](hora)
+    - quiero sacar cancha para [el lunes](fecha)
+    - quisiera alquilar una cancha de [5](tipo_cancha)
+    - quisiera alquilar una cancha de [fútbol 5](tipo_cancha) para [mañana](fecha)
+    - quiero alquilar la cancha de [7](tipo_cancha) para [hoy](fecha) [a las 20](hora)
+    - podemos alquilar la cancha de [fútbol 7](tipo_cancha)?
+    - alquilar cancha de [5](tipo_cancha) para [el sábado](fecha)
+    - necesito alquilar una cancha de [fútbol 5](tipo_cancha) para [el viernes](fecha) [a las 21](hora)
+    - me anotás para [este fin de semana](fecha)?
+    - reserva para [fútbol 7](tipo_cancha) [el domingo](fecha) [a las 20](hora)
+    - quiero jugar [a las 22](hora) [el viernes](fecha)
+    - me quedó libre [el martes](fecha), puedo reservar?
+    - quiero una cancha de [5](tipo_cancha) para [mañana](fecha) [a las 19](hora)
+    - me podés dar turno para [el sábado](fecha) [a las 21](hora)?
+    - xq no me anotás para [el domingo](fecha)?
+    - soy [Jorge](nombre_reserva), quisiera reservar una cancha de [7](tipo_cancha) para [hoy](fecha)
+    - hola, me llamo [María](nombre_reserva) y quiero reservar una cancha de [fútbol 5](tipo_cancha) para [mañana](fecha)
+    - [Roberto](nombre_reserva) necesita una cancha de [fútbol 7](tipo_cancha) para [el sábado](fecha)
+    - mi nombre es [Carlos](nombre_reserva), quiero reservar una cancha de [5](tipo_cancha) para [el viernes](fecha)
+    - hola soy [Lucas](nombre_reserva) quiero sacar turno de [fútbol 7](tipo_cancha) para [hoy](fecha)
+    - quisiera reservar una cancha de [fútbol 5](tipo_cancha) para [mañana](fecha) [a las 19](hora), soy [Pedro](nombre_reserva)
+    - [Ana](nombre_reserva) quisiera reservar una cancha de [7](tipo_cancha) [hoy](fecha) [a las 21](hora)
+    - buenas, soy [Marcos](nombre_reserva), quiero reservar la cancha de [futbol 7](tipo_cancha) para [el jueves](fecha)
+    - reserva para [Valentina](nombre_reserva), cancha de [5](tipo_cancha) para [el domingo](fecha) [a las 20](hora)
+    - necesito turno, soy [Facundo](nombre_reserva), cancha de [fútbol 5](tipo_cancha) para [mañana](fecha)
+    - quisiera reservar una cancha de [5](tipo_cancha) para [mañana](fecha) [a las 21](hora) a nombre de [Juan](nombre_reserva), mi teléfono es [3434567890](telefono)
+    - reservar cancha de [7](tipo_cancha) [el viernes](fecha) [a las 20](hora), soy [Diego](nombre_reserva), tel [3412345678](telefono)
+    - quiero reservar, soy [Sofía](nombre_reserva), cancha de [fútbol 5](tipo_cancha) para [hoy](fecha) [a las 22](hora), número [3435551234](telefono)
+    - [Ramiro](nombre_reserva), [fútbol 7](tipo_cancha), [mañana](fecha) [a las 19](hora), teléfono [3416789012](telefono)
+    - me llamo [Paula](nombre_reserva), quiero la cancha de [5](tipo_cancha) para [el sábado](fecha) [a las 18](hora), te dejo mi número: [3434001122](telefono)
+    - reserva a nombre de [Gastón](nombre_reserva), cancha [fútbol 5](tipo_cancha), [el domingo](fecha) [a las 21](hora), cel [3418765432](telefono)
+    - hola, soy [Lucía](nombre_reserva), quiero cancha de [7](tipo_cancha) para [mañana](fecha) [a las 20](hora), mi tel es [3411234567](telefono)
+    - [Ezequiel](nombre_reserva), necesito cancha de [fútbol 5](tipo_cancha) para [el lunes](fecha) [a las 23](hora), número [3439876543](telefono)
+
+- intent: consultar_disponibilidad
+  examples: |
+    - hay canchas libres?
+    - tienen canchas disponibles?
+    - qué horarios tienen libres?
+    - hay lugar?
+    - hay disponibilidad?
+    - qué turnos quedan?
+    - hay lugar para [mañana](fecha)?
+    - tienen algo para [el sábado](fecha)?
+    - qué canchas de [fútbol 5](tipo_cancha) tienen?
+    - hay canchas de [fútbol 7](tipo_cancha) disponibles?
+    - tienen disponibilidad para [fútbol 5](tipo_cancha) [el domingo](fecha)?
+    - qué horarios libres hay para [mañana](fecha)?
+    - puedo ver los turnos disponibles?
+    - ver disponibilidad
+    - consultar disponibilidad
+    - qué hay libre?
+    - me podés decir si hay lugar [el viernes](fecha)?
+    - hay canchas libres [a las 20](hora)?
+    - tienen turno disponible para [fútbol 7](tipo_cancha)?
+    - qué canchas están libres para [el lunes](fecha) [a las 21](hora)?
+
+- intent: cancelar_reserva
+  examples: |
+    - quiero cancelar mi reserva
+    - necesito cancelar un turno
+    - me surgió algo y no puedo ir
+    - cancelar el turno del sábado
+    - tengo que cancelar la cancha
+    - me cancelás la reserva?
+    - no voy a poder ir, cancelar
+    - necesito anular mi reserva
+    - cancelar el turno de mañana
+    - me salió algo, no puedo ir
+    - quiero dar de baja mi reserva
+    - cancelar la cancha del domingo
+    - no vamos a poder ir el viernes, cancelar
+    - me surgió un imprevisto, cancelen el turno
+    - quiero cancelar la reserva de las 20
+    - necesito cancelar el partido del sábado
+    - me podés cancelar el turno?
+    - anular reserva
+    - quiero cancelar, me surgió algo
+    - cancelar turno de fútbol 5 del martes
+
+- intent: consultar_reserva
+  examples: |
+    - qué reservas tengo?
+    - cuándo tengo turno?
+    - quiero ver mis reservas
+    - a qué hora tengo la cancha?
+    - tengo alguna reserva pendiente?
+    - me podés decir cuándo tengo turno?
+    - cuándo es mi próxima reserva?
+    - tengo reservas hechas?
+    - ver mis turnos
+    - cuál es mi próxima cancha?
+    - qué día tengo reservado?
+    - cuándo juego?
+    - podés mostrarme mis reservas?
+    - tengo turno esta semana?
+    - consultar mi reserva
+    - qué tengo reservado?
+    - me podés mostrar mis turnos?
+    - quiero saber si tengo algo reservado
+    - a qué hora tengo el turno?
+    - cuándo es mi turno de fútbol?
